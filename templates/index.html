@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>yt</title>
+    </head>
+    <body>
+        <h1>YT MINI</h1>
+        <form method="POST">
+            <input type="text" name="channel_name" placeholder="Enter channel name" required>
+            <button>submit</button></form>
+            <h2>Channels</h2>
+
+            <ul>
+
+                {% for expe in channels %}  
+                <li>
+                    <a href="/channel/{{ expe[0] }}">
+    {{ expe[1] }}
+                    </a>
+                    <a href="/delete_channel/{{ expe[0] }}">
+    Delete
+</a>
+                        
+                    </li>
+
+                {% endfor %}
+
+                
+
+            </ul>
+
+       
+    </body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Comments</title>
+</head>
+
+<body>
+    <h1>{{ video[2] }}</h1>
+
+<p>Views: {{ video[3] }}</p>
+    <h2>Comments</h2>
+    <p>👍 {{ video[4] }}</p>
+    <p>👎 {{ video[5] }}</p>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="commenter"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="text"
+            name="comment"
+            placeholder="Write Comment"
+            required
+        >
+
+        <button type="submit">
+            Add Comment
+        </button>
+
+    </form>
+
+    <ul>
+
+        {% for comment in comments %}
+
+            <li>
+
+                {{ comment[2] }}
+                -
+                {{ comment[3] }}
+                <a href="/edit_comment/{{ comment[0] }}">
+    Edit
+</a>
+
+                <a href="/delete_comment/{{ comment[0] }}">
+    Delete
+</a>
+
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+</body>
+
+</html>
